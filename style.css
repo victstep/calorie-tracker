@@ -4,26 +4,26 @@
 
 /* ---------- CSS Custom Properties ---------- */
 :root {
-  /* Color palette */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-card: rgba(22, 22, 32, 0.65);
-  --bg-card-hover: rgba(30, 30, 45, 0.75);
-  --bg-input: rgba(255, 255, 255, 0.04);
-  --bg-input-focus: rgba(255, 255, 255, 0.07);
+  /* Color palette — light mode glassmorphism */
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #e4e6ec;
+  --bg-card: rgba(255, 255, 255, 0.5);
+  --bg-card-hover: rgba(255, 255, 255, 0.7);
+  --bg-input: rgba(0, 0, 0, 0.03);
+  --bg-input-focus: rgba(0, 0, 0, 0.06);
 
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-input: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-input: rgba(0, 0, 0, 0.1);
   --border-focus: rgba(249, 115, 22, 0.5);
 
-  --text-primary: #f0f0f5;
-  --text-secondary: #9898a8;
-  --text-muted: #5e5e72;
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b6b80;
+  --text-muted: #9e9eb0;
   --text-inverse: #0a0a0f;
 
   --accent: #f97316;
   --accent-light: #fb923c;
-  --accent-glow: rgba(249, 115, 22, 0.25);
+  --accent-glow: rgba(249, 115, 22, 0.2);
   --accent-gradient: linear-gradient(135deg, #f97316, #fbbf24);
   --accent-gradient-hover: linear-gradient(135deg, #fb923c, #fcd34d);
 
@@ -32,16 +32,16 @@
   --success: #22c55e;
   --success-light: #4ade80;
 
-  /* Glassmorphism */
-  --glass-bg: rgba(22, 22, 32, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: 20px;
+  /* Glassmorphism — frosted glass effect */
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-blur: 24px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 30px rgba(249, 115, 22, 0.15);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 48px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 30px rgba(249, 115, 22, 0.12);
 
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -101,50 +101,69 @@ body {
   position: relative;
 }
 
-/* ---------- Background Orbs ---------- */
+/* ---------- Background Orbs (Light Mode Pastel Glassmorphism) ---------- */
 .bg-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.35;
+  filter: blur(120px);
+  opacity: 0.45;
   z-index: 0;
   pointer-events: none;
-  animation: orbFloat 20s ease-in-out infinite;
+  animation: orbFloat 25s ease-in-out infinite;
+  will-change: transform;
 }
 
 .bg-orb--1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.3), transparent 70%);
-  top: -10%;
-  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.2), transparent 70%);
+  top: -15%;
+  right: -8%;
   animation-delay: 0s;
 }
 
 .bg-orb--2 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.2), transparent 70%);
-  bottom: 10%;
-  left: -8%;
-  animation-delay: -7s;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.2), transparent 70%);
+  bottom: 15%;
+  left: -10%;
+  animation-delay: -6s;
 }
 
 .bg-orb--3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+  top: 45%;
+  left: 50%;
+  animation-delay: -12s;
+}
+
+.bg-orb--4 {
   width: 350px;
   height: 350px;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.15), transparent 70%);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation-delay: -14s;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+  top: 10%;
+  left: -5%;
+  animation-delay: -18s;
+}
+
+.bg-orb--5 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.15), transparent 70%);
+  bottom: -10%;
+  right: 5%;
+  animation-delay: -9s;
 }
 
 @keyframes orbFloat {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(30px, -40px) scale(1.05); }
-  50% { transform: translate(-20px, 20px) scale(0.95); }
-  75% { transform: translate(15px, 35px) scale(1.02); }
+  20% { transform: translate(40px, -50px) scale(1.08); }
+  40% { transform: translate(-30px, 30px) scale(0.92); }
+  60% { transform: translate(20px, 45px) scale(1.04); }
+  80% { transform: translate(-40px, -20px) scale(0.96); }
 }
 
 /* ---------- App Wrapper ---------- */
@@ -331,7 +350,8 @@ body {
 }
 
 .card:hover {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-md);
 }
 
 /* ---------- Dashboard ---------- */
@@ -366,7 +386,7 @@ body {
 
 .progress-ring__bg {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.05);
+  stroke: rgba(0, 0, 0, 0.06);
   stroke-width: 12;
 }
 
@@ -470,8 +490,11 @@ body {
 
 .card--mini:hover {
   background: var(--bg-card-hover);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
+  border-color: rgba(0, 0, 0, 0.1);
 }
 
 .card-mini__icon {
@@ -563,6 +586,8 @@ body {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-input);
   background: var(--bg-input);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--text-primary);
   font-family: var(--font-family);
   font-size: var(--font-base);
@@ -580,7 +605,7 @@ body {
 .form-input:focus {
   background: var(--bg-input-focus);
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px var(--accent-glow),
+  box-shadow: 0 0 0 4px var(--accent-glow),
               inset 0 0 0 1px var(--border-focus);
 }
 
@@ -617,15 +642,17 @@ body {
   gap: var(--space-md);
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(0, 0, 0, 0.02);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid transparent;
   transition: all var(--transition-base);
   animation: itemSlideIn 0.35s var(--transition-spring) backwards;
 }
 
 .food-log__item:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border-subtle);
+  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--glass-border);
 }
 
 .food-log__meal-icon {
@@ -636,7 +663,7 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.04);
   flex-shrink: 0;
 }
 
@@ -789,14 +816,16 @@ body {
   font-size: var(--font-xs);
   font-weight: 600;
   color: var(--text-primary);
-  background: var(--bg-card);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-fast);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--glass-border);
 }
 
 .chart__bar:hover .chart__bar-tooltip {
@@ -819,8 +848,9 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 100;
   display: flex;
   align-items: center;
@@ -836,7 +866,9 @@ body {
 }
 
 .modal {
-  background: var(--bg-secondary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
@@ -879,7 +911,9 @@ body {
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%) translateY(100px);
-  background: var(--bg-secondary);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   padding: var(--space-md) var(--space-lg);
